@@ -1,0 +1,8 @@
+FROM mysql:5.7
+
+# Copy the template SQL file and entry point script
+COPY ./mysql/db.sql /docker-entrypoint-initdb.d/
+COPY ./mysql/entrypoint.sh /docker-entrypoint-initdb.d/
+
+# Grant execute permissions to the entry point script
+RUN chmod +x /docker-entrypoint-initdb.d/entrypoint.sh
